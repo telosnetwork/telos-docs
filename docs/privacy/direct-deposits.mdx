@@ -1,17 +1,16 @@
 ---
 sidebar_position: 4
-title: Direct Deposits
-description: Fast deposits into the Telos Privacy pool from other contracts
+title: Legacy Direct Deposits
+description: Historical reference for the deprecated zkTelos deposit queues
 ---
 
-# Direct Deposits
+# Legacy Direct Deposits
 
-Direct deposits allow tokens to be sent into the Telos Privacy pool directly from other smart contracts — without requiring a separate approval and deposit transaction from the user's wallet.
+:::warning Legacy pools deprecated
+This page documents the legacy zkTelos pools for historical reference. Do not use these pools for deposits or new integrations. [Telos Privacy and the transition to Tungsten](./overview.mdx)
+:::
 
-This is useful for:
-- Receiving payroll or payments directly into a shielded account
-- DeFi protocols that want to offer private withdrawals
-- Developers building privacy-native applications on Telos
+The legacy pools accepted deposits from other smart contracts through a direct deposit queue.
 
 ## How It Works
 
@@ -38,7 +37,7 @@ The recipient sees the deposit in their shielded balance without any action requ
 
 ## Developer Integration
 
-To send a direct deposit programmatically:
+The legacy integration used this interface.
 
 ```solidity
 interface IDirectDepositQueue {
@@ -50,13 +49,7 @@ interface IDirectDepositQueue {
 }
 ```
 
-1. Approve the DirectDepositQueue to spend the token on behalf of the sender
-2. Call `directDeposit()` with the recipient's zk-address
-3. The deposit is queued and processed by the relayer
-
-:::info
-Direct deposits are processed in batches by the relayer. There may be a short delay (typically under a minute) before the deposit appears in the recipient's shielded balance.
-:::
+The sender approved the queue to spend the token and passed the recipient's zk-address to `directDeposit()`. The relayer processed queued deposits in batches.
 
 ## Use Cases
 

@@ -2,66 +2,23 @@
 sidebar_position: 1
 title: Telos Privacy
 slug: /privacy/
-description: Private transactions on Telos EVM using zero-knowledge proofs
+description: Legacy zkTelos pool deprecation and the transition to Tungsten on Telos EVM
 ---
 
 # Telos Privacy
 
-Telos Privacy is a zero-knowledge privacy layer built natively on Telos EVM. It enables users to send and receive tokens privately — shielding sender, receiver, and amount from public view — while remaining fully compliant and non-custodial.
+:::warning Legacy pools deprecated
+The legacy zkTelos pools for WTLOS (40001) and USDC.e (40002) are deprecated. Do not send funds to either pool or its direct deposit queue, or use them for new integrations.
+:::
 
-Telos Privacy is adapted from the [zkBob](https://zkbob.com) protocol and deployed on Telos EVM as the zkTelos protocol with support for **WTLOS** and **USDC.e**.
+## Tungsten
 
-## How It Works
+Tungsten is the next-generation WTLOS privacy pool for Telos EVM. Telos is developing it to use post-quantum keys and transparent zero-knowledge STARK proofs that require no trusted setup ceremony. Launch depends on completing implementation, formal verification, integration, and independent security review. [Introducing Tungsten](https://telos.net/posts/introducing-tungsten-next-generation-telos-privacy) · [Telos post-quantum roadmap](https://x.com/HelloTelos/status/2128919263318831329)
 
-Telos Privacy uses zkSNARKs (Zero-Knowledge Succinct Non-Interactive Arguments of Knowledge) to process transactions inside a shielded pool. When you deposit tokens into the pool, they are represented as private notes. You can transfer these notes to other users or withdraw them — all without revealing any transaction details on-chain.
+## Legacy pool reference
 
-Three operations are supported:
-
-| Operation | Description |
-|-----------|-------------|
-| **Deposit** | Move tokens from your public wallet into the shielded pool |
-| **Transfer** | Send tokens privately to another shielded account |
-| **Withdrawal** | Move tokens from the shielded pool back to a public wallet |
-
-All operations are processed by a **relayer** — a node that submits transactions on your behalf, abstracting gas fees and preventing address linkage.
-
-## Key Properties
-
-- **Private by default** — amounts and addresses are never revealed on-chain
-- **Non-custodial** — you control your shielded account with a private key derived from your wallet
-- **Compliant** — built-in compliance tools deter illicit use without compromising user privacy
-- **No gas required** — transaction fees are paid in the token being transferred, via the relayer
-
-## Supported Tokens
-
-| Token | Pool ID | Contract |
-|-------|---------|----------|
-| WTLOS | 40001 | `0xD102cE6A4dB07D247fcc28F366A623Df0938CA9E` |
-| USDC.e | 40002 | `0xF1815bd50389c46847f0Bda824eC8da914045D14` |
-
-## Architecture
-
-```
-User Wallet
-    │
-    ▼
-Telos Privacy App (UI)
-    │
-    ├──► Shielded Pool Contract (on Telos EVM)
-    │         │
-    │         ├── ZKTelosPool (main pool logic)
-    │         ├── DirectDepositQueue (fast deposits)
-    │         └── Verifier Contracts (ZK proof verification)
-    │
-    └──► Relayer Node
-              │
-              └──► Submits proofs to Telos EVM
-```
-
-## Getting Started
-
-- [Using the Privacy Wallet](./using-the-wallet.mdx) — Deposits, transfers, and withdrawals
-- [Shielded Accounts](./shielded-accounts.mdx) — How accounts and keys work
-- [Direct Deposits](./direct-deposits.mdx) — Fast deposits from other contracts
-- [Deployed Contracts](./contracts.mdx) — All contract addresses on Telos EVM
-- [Security](./compliance.mdx) — ZK proof security and privacy model
+- [Legacy zkWallet](./using-the-wallet.mdx)
+- [Legacy contract addresses](./contracts.mdx)
+- [Legacy protocol architecture](./technical/architecture.mdx)
+- [Legacy client SDK](./developer/sdk.mdx)
+- [Legacy relayer API](./developer/relayer-api.mdx)

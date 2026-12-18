@@ -1,12 +1,16 @@
 ---
 sidebar_position: 5
-title: Deployed Contracts
-description: Telos Privacy contract addresses on Telos EVM
+title: Legacy Pool Contracts
+description: Historical contract addresses for the deprecated zkTelos pools on Telos EVM
 ---
 
-# Deployed Contracts
+# Legacy Pool Contracts
 
-All Telos Privacy contracts are deployed on Telos EVM (Chain ID: 40).
+:::warning Legacy pools deprecated
+This page documents the legacy zkTelos pools for historical reference. Do not use these pools for deposits or new integrations. [Telos Privacy and the transition to Tungsten](./overview.mdx)
+:::
+
+These are the legacy zkTelos contract addresses on Telos EVM (chain ID 40).
 
 ## WTLOS Pool (Pool ID: 40001)
 
@@ -47,7 +51,7 @@ All Telos Privacy contracts are deployed on Telos EVM (Chain ID: 40).
 **BatchDepositVerifier** — Verifies the ZK proof for batched direct deposit operations.
 
 :::note Proxy Architecture
-The pool and deposit queue use an upgradeable proxy pattern. The proxy address is the permanent address you should use for integrations. The implementation address may change during upgrades.
+The legacy pools and deposit queues used upgradeable proxies. The proxy and implementation addresses are listed separately for historical lookup.
 :::
 
 ## Verifying Contracts
