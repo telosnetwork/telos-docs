@@ -1,12 +1,16 @@
 ---
 sidebar_position: 1
-title: Client SDK
-description: Build on top of Telos Privacy using the zkbob-client-js SDK
+title: Legacy Client SDK
+description: Historical SDK reference for the deprecated zkTelos pools
 ---
 
-# Client SDK
+# Legacy Client SDK
 
-The `zkbob-client-js` library is the official SDK for interacting with the Telos Privacy pool from the client side. Use it to build custom wallets, DeFi integrations, or any application that needs to deposit, transfer, or withdraw shielded funds on Telos EVM.
+:::warning Legacy pools deprecated
+This page documents the legacy zkTelos pools for historical reference. Do not use these pools for deposits or new integrations. [Telos Privacy and the transition to Tungsten](../overview.mdx)
+:::
+
+The legacy zkTelos pools used the `zkbob-client-js` SDK for client-side interactions.
 
 ## Installation
 
@@ -39,14 +43,12 @@ The SDK operates in two modes:
 
 ## Telos Pool Configuration
 
-When initializing the client, use the Telos EVM pool configuration. The pool IDs and contract addresses for Telos are:
+The legacy SDK configuration used the following pool IDs and addresses.
 
 | Pool | Pool ID | Pool Contract (proxy) | Token |
 |------|---------|-----------------------|-------|
 | WTLOS | `40001` | `0xB5340818eE78D6221f631495346E2e55DA5BcA58` | `0xD102cE6A4dB07D247fcc28F366A623Df0938CA9E` |
 | USDC.e | `40002` | `0xe47A4F0099cA16d61C678Dc75911F91e11deDAa3` | `0xF1815bd50389c46847f0Bda824eC8da914045D14` |
-
-The relayer endpoint for Telos Privacy is provided by the zkWallet infrastructure. Contact the Telos Foundation or check the [zkWallet](https://zkwallet.telos.net) source for the current relayer URL.
 
 ## Quickstart
 
@@ -215,4 +217,4 @@ The SDK relies on Rust/WASM under the hood and requires custom webpack config. T
 - [zkbob-client-js README](https://github.com/zkBob/zkbob-client-js/blob/main/README.md) — concise how-to example
 - [zkbob-console](https://github.com/zkBob/zkbob-console) — minimal jQuery Terminal client, always synced with latest SDK
 - [react-template](https://github.com/zkBob/react-template) — React app template with SDK integrated
-- [zkWallet](https://zkwallet.telos.net) — the reference Telos Privacy wallet (open source)
+- [Legacy zkWallet](../using-the-wallet.mdx)

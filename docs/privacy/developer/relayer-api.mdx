@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
-title: Relayer REST API
-description: Interact directly with the Telos Privacy relayer via REST API
+title: Legacy Relayer REST API
+description: Historical REST API reference for the deprecated zkTelos relayer
 ---
 
-# Relayer REST API
+# Legacy Relayer REST API
 
-The Telos Privacy relayer is an intermediary between clients and the ZKTelosPool contract. It accepts transactions, builds the Merkle tree proof, and submits them on-chain. The relayer exposes a REST API you can use directly — useful if you're building a custom client without the SDK, or need low-level control.
-
-:::info Relayer URL
-Contact the Telos Foundation or check the [zkWallet](https://zkwallet.telos.net) source for the current production relayer URL.
+:::warning Legacy pools deprecated
+This page documents the legacy zkTelos pools for historical reference. Do not use these pools for deposits or new integrations. [Telos Privacy and the transition to Tungsten](../overview.mdx)
 :::
+
+The legacy zkTelos relayer accepted client transactions, built Merkle tree proofs, and submitted transactions to the pool contract on-chain.
 
 ## Pool Addresses (Telos EVM, Chain ID: 40)
 

@@ -1,38 +1,29 @@
 ---
 sidebar_position: 2
-title: Using the Privacy Wallet
-description: How to deposit, transfer, and withdraw using zkWallet on Telos
+title: Legacy zkWallet
+description: Historical reference for the deprecated zkTelos privacy wallet
 ---
 
-# Using the Privacy Wallet
+# Legacy zkWallet
 
-The Telos Privacy wallet is available at **[zkwallet.telos.net](https://zkwallet.telos.net)**. It lets you move tokens into a shielded pool, transfer them privately, and withdraw them back to any public wallet.
+:::warning Legacy pools deprecated
+This page documents the legacy zkTelos pools for historical reference. Do not use these pools for deposits or new integrations. [Telos Privacy and the transition to Tungsten](./overview.mdx)
+:::
+
+zkWallet was the interface for the legacy zkTelos pools. For information about past deposits, see the [Telos legacy distribution update](https://x.com/HelloTelos/status/2123106627918192738).
 
 ## Three Operations
 
-| Operation | What it does |
-|-----------|-------------|
-| **Deposit** | Move tokens from your public wallet into the shielded pool |
-| **Transfer** | Send tokens privately to another shielded account — sender, recipient, and amount hidden |
-| **Withdrawal** | Move tokens from the shielded pool back to any public address |
-
-No TLOS is needed for gas — fees are paid in the token being transferred, deducted automatically by the relayer.
+zkWallet supported deposits from public wallets, transfers between shielded accounts, and withdrawals to public EVM addresses.
 
 ## Creating a Shielded Account
 
-Connect your wallet at [zkwallet.telos.net](https://zkwallet.telos.net) and sign the account creation message. This derives your shielded spending key locally — it never leaves your device.
-
-1. Go to the [zkWallet](https://zkwallet.telos.net)
-2. Connect your wallet
-3. Sign the account creation message — this derives your shielded private key
-4. Your shielded account is ready
+zkWallet derived a shielded spending key locally from a message signed by the user's connected wallet.
 
 ## Receiving Funds
 
-To receive a private transfer, share your **zk-address** — not your public 0x address. Generate a fresh zk-address for each sender for maximum privacy.
+Private transfers used a **zk-address** distinct from the recipient's public EVM address.
 
 ## Fees
 
-Fees are displayed in the app before you confirm any transaction. All fees are paid in the token being used (WTLOS or USDC.e).
-
-For current fee rates, see [zkwallet.telos.net](https://zkwallet.telos.net).
+zkWallet displayed fees before confirmation. The relayer deducted fees in the token used for the transaction (WTLOS or USDC.e).
