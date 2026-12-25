@@ -27,6 +27,33 @@ Version 0.8.24 is partially supported. 0.8.24 can be used if the following funct
 As verified by [Sentnl's Audit](https://s3.eu-central-1.wasabisys.com/audit-certificates/Smart%20Contract%20Audit%20Certificate%20-%20Telos%20EVM.pdf) all gas values are consistent with gETH. An explicit effort was made to align the tEVM with EIP-2929 in order to conform with Gas costs. In addition to the Audit verification, all [Open-Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts) tests have been run ensuring EVM compatibility.  
 With the tEVM 1.5 upgrade, EIP-3855 is now supported.
 
+## Block Hashes and Randomness
+
+:::danger
+Do not use `blockhash()` as a source of randomness on Telos EVM. Its value can be calculated in advance for any future block.
+:::
+
+On Ethereum, `blockhash()` returns the real hash of a recent block. On Telos EVM, it returns a hash of the **block number** only. The value does not depend on what is in the block, and it does not match the block hash returned by RPC methods such as `eth_getBlockByNumber`.
+
+This table shows what contracts see on Telos EVM:
+
+| Solidity | Value on Telos EVM | Safe for randomness? |
+|---|---|---|
+| `blockhash(n)`, last 256 blocks | A hash of the block number | No, known in advance |
+| `blockhash(n)`, current, future or older blocks | `0` | No |
+| `block.prevrandao`, `block.difficulty` | Always `0` | No |
+| `block.coinbase` | Always the zero address | No |
+| `block.number`, `block.timestamp` | The real block number and time | No, predictable |
+
+Combining these values, or hashing them together with an address or a counter, does not make the result unpredictable. Committing to a future block and reading its `blockhash()` later is not safe either.
+
+This affects any contract where the outcome has value, such as lotteries, raffles, games, loot boxes and NFT mints with random traits. If your contract does this:
+
+- Use a verifiable random function (VRF) or another randomness oracle instead. Check that the service is live on the network you are deploying to. The [Chainlink VRF](/evm/oracles/chainlink-vrf/) page currently lists testnet contracts only. See [Oracles](/build/oracles/) for other providers.
+- If the contract is already deployed, pause it or withdraw the funds it holds until its source of randomness has been replaced.
+
+Contracts that compare `blockhash()` with a hash from the RPC, or use it to prove what was in a block, will also not work as they do on Ethereum.
+
 ## RPC Methods
 
 Currently supported JSON RPC methods:
